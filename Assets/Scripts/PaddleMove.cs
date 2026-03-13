@@ -8,6 +8,8 @@ public class PaddleMove : MonoBehaviour {
     [SerializeField] private float moveSpeed = 10f;
     [SerializeField] private InputActionReference moveAction;
 
+    private float boundary = 12f;
+
     private void Awake() {
         moveAction.action.Enable();
     }
@@ -21,7 +23,7 @@ public class PaddleMove : MonoBehaviour {
         transform.position += moveDir * moveSpeed * Time.deltaTime;
        
         Vector3 pos = transform.position;
-        pos.z = Mathf.Clamp(pos.z, -12f, 12f);
+        pos.z = Mathf.Clamp(pos.z, -boundary, boundary);
         transform.position = pos;
     }
 
