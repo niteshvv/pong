@@ -9,6 +9,8 @@ public class BallMoving : MonoBehaviour {
     private Rigidbody rb;
     private Vector3 movDir;
     private float ballMovSpeed;
+    private int point_P1 = 0;
+    private int point_P2 = 0;
 
     [SerializeField] private float initBallMovSpeed = 10f;
     [SerializeField] private float playBallMovSpeed = 15f;
@@ -46,9 +48,14 @@ public class BallMoving : MonoBehaviour {
             movDir.z = -movDir.z;
         }
 
-        if (collision.gameObject.CompareTag("DestroyWall")) {
-            float dir = collision.transform.position.x < 0 ? 1f : -1f;
-            ResetBall(dir);
+        if (collision.gameObject.CompareTag("DestroyWall_1")) {
+            point_P2++;
+            ResetBall(-movDirX);
+        }
+
+        if (collision.gameObject.CompareTag("DestroyWall_2")) {
+            point_P1++;
+            ResetBall(movDirX);
         }
     }
 
@@ -56,6 +63,7 @@ public class BallMoving : MonoBehaviour {
         transform.position = new Vector3(0, 0.7f, 0);
         ballMovSpeed = initBallMovSpeed;
         movDir = new Vector3(dirX, 0, 0).normalized;
+        Debug.Log("P1: " + point_P1 + "\t" + "P2: " + point_P2);
     }
 
 }
