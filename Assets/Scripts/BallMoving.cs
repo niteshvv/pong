@@ -28,6 +28,7 @@ public class BallMoving : MonoBehaviour {
     }
 
     private void OnCollisionEnter(Collision collision) {
+
         if (collision.gameObject.CompareTag("Paddle")) {
 
             movDir.x = -movDir.x;
