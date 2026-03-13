@@ -21,7 +21,7 @@ public class PaddleMove : MonoBehaviour {
         transform.position += moveDir * moveSpeed * Time.deltaTime;
        
         Vector3 pos = transform.position;
-        pos.z = Mathf.Clamp(pos.z, -9f, 15f);
+        pos.z = Mathf.Clamp(pos.z, -12f, 12f);
         transform.position = pos;
     }
 
