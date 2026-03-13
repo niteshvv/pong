@@ -4,9 +4,10 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - DestroyWall
   - BounceWall
   - Paddle
+  - DestroyWall_1
+  - DestroyWall_2
   layers:
   - Default
   - TransparentFX
