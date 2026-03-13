@@ -20,7 +20,7 @@ public class BallMoving : MonoBehaviour {
     }
 
     private void Start() {
-        ResetBall();
+        ResetBall(movDirX);
     }
 
     private void FixedUpdate() {
@@ -47,15 +47,15 @@ public class BallMoving : MonoBehaviour {
         }
 
         if (collision.gameObject.CompareTag("DestroyWall")) {
-            ResetBall();
+            float dir = collision.transform.position.x < 0 ? 1f : -1f;
+            ResetBall(dir);
         }
     }
 
-    private void ResetBall() {
+    private void ResetBall(float dirX) {
         transform.position = new Vector3(0, 0.7f, 0);
         ballMovSpeed = initBallMovSpeed;
-
-        movDir = new Vector3(movDirX, 0, 0).normalized;
+        movDir = new Vector3(dirX, 0, 0).normalized;
     }
 
 }
