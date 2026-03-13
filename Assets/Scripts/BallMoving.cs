@@ -6,7 +6,6 @@ using UnityEngine.Windows;
 
 public class BallMoving : MonoBehaviour {
 
-    private Vector3 pos;
     private Rigidbody rb;
     private Vector3 movDir;
     private float ballMovSpeed;
@@ -21,35 +20,41 @@ public class BallMoving : MonoBehaviour {
     }
 
     private void Start() {
-        transform.position = new Vector3(0, 0.7f, 0);
-        movDir = new Vector3(movDirX, 0, 0);
-        ballMovSpeed = initBallMovSpeed;
+        ResetBall();
     }
 
-    private void Update() {
+    private void FixedUpdate() {
         rb.velocity = movDir * ballMovSpeed;
     }
 
     private void OnCollisionEnter(Collision collision) {
-
         if (collision.gameObject.CompareTag("Paddle")) {
+
             movDir.x = -movDir.x;
+
             if (movDir.z == 0) {
-                movDirZ = Random.value < 0.5f ? movDirZ : -movDirZ;
-                movDir.z = movDirZ;
+                movDir.z = Random.value < 0.5f ? movDirZ : -movDirZ;
             }
+
             ballMovSpeed = playBallMovSpeed;
+
+            movDir = movDir.normalized;
         }
+
         if (collision.gameObject.CompareTag("BounceWall")) {
             movDir.z = -movDir.z;
         }
-        if (collision.gameObject.CompareTag("DestroyWall")) {
-            transform.position = new Vector3(0, 0.7f, 0);
-            movDir.x = -movDir.x;
-            movDir.z = 0;
-            ballMovSpeed = initBallMovSpeed;
-        }
 
+        if (collision.gameObject.CompareTag("DestroyWall")) {
+            ResetBall();
+        }
+    }
+
+    private void ResetBall() {
+        transform.position = new Vector3(0, 0.7f, 0);
+        ballMovSpeed = initBallMovSpeed;
+
+        movDir = new Vector3(movDirX, 0, 0).normalized;
     }
 
 }
