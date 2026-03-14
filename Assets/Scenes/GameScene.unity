@@ -2463,6 +2463,7 @@ MonoBehaviour:
   ball: {fileID: 1550051370}
   moveSpeed: 10
   moveAction: {fileID: -6108678374991008753, guid: 27f9c0617af58eb42b56a70294417d2f, type: 3}
+  mainMenu: {fileID: 1661926203}
 --- !u!1 &1661926201
 GameObject:
   m_ObjectHideFlags: 0
