@@ -2,9 +2,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PaddleController : MonoBehaviour {
-    [SerializeField] float moveSpeed = 10f;
-    [SerializeField] float boundary = 12f;
-    [SerializeField] InputActionReference moveAction;
+    [SerializeField] private float moveSpeed = 10f;
+    [SerializeField] private float boundary = 12f;
+    [SerializeField] private InputActionReference moveAction;
 
     void Awake() {
         moveAction.action.Enable();
