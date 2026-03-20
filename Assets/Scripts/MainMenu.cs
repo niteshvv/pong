@@ -1,30 +1,27 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour {
+    [SerializeField] private Button onePlayerButton;
+    [SerializeField] private Button twoPlayerButton;
+    [SerializeField] private PongGameManager gameManager;
 
-    [SerializeField] private Button OnePlayerButton;
-    [SerializeField] private Button TwoPlayerButton;
+    void Awake() {
+        Time.timeScale = 0;
 
-    public event EventHandler StartOnePlayer;
-    public event EventHandler StartTwoPlayer;
-
-    private void Awake() {
-        Time.timeScale = 0f;
-        gameObject.SetActive(true);
-        OnePlayerButton.onClick.AddListener(() => {
-            Time.timeScale = 1f;
-            StartOnePlayer?.Invoke(this, EventArgs.Empty);
-            gameObject.SetActive(false);
+        onePlayerButton.onClick.AddListener(() => {
+            gameManager.StartOnePlayer();
+            StartGame();
         });
-        TwoPlayerButton.onClick.AddListener(() => {
-            Time.timeScale = 1f;
-            StartTwoPlayer?.Invoke(this, EventArgs.Empty);
-            gameObject.SetActive(false);
+
+        twoPlayerButton.onClick.AddListener(() => {
+            gameManager.StartTwoPlayer();
+            StartGame();
         });
     }
 
+    void StartGame() {
+        Time.timeScale = 1;
+        gameObject.SetActive(false);
+    }
 }
